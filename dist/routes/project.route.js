@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const project_controller_1 = require("../controllers/project.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const permission_middleware_1 = require("../middlewares/permission.middleware");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const project_schema_1 = require("../schemas/project.schema");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.get("/projects", (0, validate_middleware_1.validate)(project_schema_1.projectListSchema), (0, permission_middleware_1.checkPermission)("project:read"), project_controller_1.getAllProjects);
+router.get("/projects/:id", (0, validate_middleware_1.validate)(project_schema_1.projectByIdSchema), (0, permission_middleware_1.checkPermission)("project:read"), project_controller_1.getByIdProject);
+router.post("/projects", (0, validate_middleware_1.validate)(project_schema_1.createProjectSchema), (0, permission_middleware_1.checkPermission)("project:create"), project_controller_1.createProject);
+router.put("/projects/:id", (0, validate_middleware_1.validate)(project_schema_1.updateProjectSchema), (0, permission_middleware_1.checkPermission)("project:update"), project_controller_1.updateProject);
+router.delete("/projects/:id", (0, validate_middleware_1.validate)(project_schema_1.deleteProjectSchema), (0, permission_middleware_1.checkPermission)("project:delete"), project_controller_1.deleteProject);
+exports.default = router;

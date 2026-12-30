@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const task_controller_1 = require("../controllers/task.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const permission_middleware_1 = require("../middlewares/permission.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.get("/tasks", (0, permission_middleware_1.checkPermission)("task:read"), task_controller_1.getAllTasks);
+router.get("/tasks/:id", (0, permission_middleware_1.checkPermission)("task:read"), task_controller_1.getByIdTask);
+router.post("/tasks", (0, permission_middleware_1.checkPermission)("task:create"), task_controller_1.createTask);
+router.put("/tasks/:id", (0, permission_middleware_1.checkPermission)("task:update"), task_controller_1.updateTask);
+router.patch("/tasks/:id/assign", (0, permission_middleware_1.checkPermission)("task:assign"), task_controller_1.assignTask);
+router.patch("/tasks/:id/complete", (0, permission_middleware_1.checkPermission)("task:complete"), task_controller_1.completeTask);
+router.delete("/tasks/:id", (0, permission_middleware_1.checkPermission)("task:delete"), task_controller_1.deleteTask);
+exports.default = router;

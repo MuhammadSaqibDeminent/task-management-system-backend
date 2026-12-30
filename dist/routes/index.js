@@ -1,0 +1,31 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const user_route_1 = __importDefault(require("./user.route"));
+const project_route_1 = __importDefault(require("./project.route"));
+const task_route_1 = __importDefault(require("./task.route"));
+const label_route_1 = __importDefault(require("./label.route"));
+const organization_route_1 = __importDefault(require("./organization.route"));
+const role_route_1 = __importDefault(require("./role.route"));
+const comment_route_1 = __importDefault(require("./comment.route"));
+const permission_route_1 = __importDefault(require("./permission.route"));
+const invitation_route_1 = __importDefault(require("./invitation.route"));
+const invitation_accept_route_1 = __importDefault(require("./invitation-accept.route"));
+const router = (0, express_1.Router)();
+router.get("/", (req, res) => {
+    res.send("Server is running");
+});
+router.use("/api/auth", user_route_1.default);
+router.use("/api", organization_route_1.default);
+router.use("/api", project_route_1.default);
+router.use("/api", task_route_1.default);
+router.use("/api", label_route_1.default);
+router.use("/api", role_route_1.default);
+router.use("/api", permission_route_1.default);
+router.use("/api", comment_route_1.default);
+router.use("/api", invitation_route_1.default);
+router.use("/api", invitation_accept_route_1.default);
+exports.default = router;

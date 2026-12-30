@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const comment_controller_1 = require("../controllers/comment.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const permission_middleware_1 = require("../middlewares/permission.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.get("/comments", (0, permission_middleware_1.checkPermission)("comment:read"), comment_controller_1.getAllComments);
+router.get("/comments/:id", (0, permission_middleware_1.checkPermission)("comment:read"), comment_controller_1.getByIdComment);
+router.post("/comments", (0, permission_middleware_1.checkPermission)("comment:create"), comment_controller_1.createComment);
+router.put("/comments/:id", (0, permission_middleware_1.checkPermission)("comment:update"), comment_controller_1.updateComment);
+router.delete("/comments/:id", (0, permission_middleware_1.checkPermission)("comment:delete"), comment_controller_1.deleteComment);
+exports.default = router;

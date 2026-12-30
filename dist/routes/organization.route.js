@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const organization_controller_1 = require("../controllers/organization.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const permission_middleware_1 = require("../middlewares/permission.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticateToken);
+router.get("/organizations", (0, permission_middleware_1.checkPermission)("organization:read"), organization_controller_1.getAllOrganizations);
+router.get("/organizations/me", (0, permission_middleware_1.checkPermission)("organization:read"), organization_controller_1.getByIdOrganization);
+router.get("/organizations/members", (0, permission_middleware_1.checkPermission)("member:read"), organization_controller_1.getOrganizationMembers);
+router.put("/organizations/me", (0, permission_middleware_1.checkPermission)("organization:update"), organization_controller_1.updateOrganization);
+router.delete("/organizations/me", (0, permission_middleware_1.checkPermission)("organization:delete"), organization_controller_1.deleteOrganization);
+exports.default = router;
